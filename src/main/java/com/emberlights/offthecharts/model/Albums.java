@@ -6,6 +6,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
+import java.util.Date;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -26,4 +29,8 @@ public class Albums {
 
   @Column(name = "artistName", length = 60, nullable = false)
   String artistName;
+
+  @Temporal(TemporalType.DATE)
+  @Column(name = "creationDate", insertable = false, updatable = false)
+  Date creationDate;
 }

@@ -43,6 +43,12 @@ public class AlbumController {
         albumDtoMapper.toDtoList(albumService.searchAlbums(albumName)), HttpStatus.OK);
   }
 
+  @GetMapping(path = "recent")
+  ResponseEntity<List<AlbumDto>> getRecentAlbums() {
+    return new ResponseEntity<>(
+        albumDtoMapper.toDtoList(albumService.getRecentAlbums()), HttpStatus.OK);
+  }
+
   @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
   ResponseEntity<Object> createAlbum(@RequestBody AlbumDto albumRequestDto) {
     return new ResponseEntity<>(albumService.createAlbum(albumRequestDto), HttpStatus.CREATED);

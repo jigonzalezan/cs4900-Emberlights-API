@@ -3,7 +3,8 @@ USE Emberlights_DB;
 CREATE TABLE IF NOT EXISTS Albums (
     albumID     INT     PRIMARY KEY     AUTO_INCREMENT  NOT NULL,
     albumName   VARCHAR(100)                            NOT NULL,
-    artistName  VARCHAR(60)                             NOT NULL
+    artistName  VARCHAR(60)                             NOT NULL,
+    creationDate    DATETIME                                NOT NULL    DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE IF NOT EXISTS Genres (

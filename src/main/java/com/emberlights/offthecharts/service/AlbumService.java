@@ -6,6 +6,7 @@ import com.emberlights.offthecharts.model.Albums;
 import com.emberlights.offthecharts.repository.AlbumRepository;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
+import java.time.LocalDate;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -35,15 +36,16 @@ public class AlbumService {
     return albumRepository.findByAlbumName(albumName);
   }
 
+  public List<Albums> getRecentAlbums() {
+    return albumRepository.findByCreationDateAfter(LocalDate.now().minusWeeks(2));
+  }
+
   public Albums createAlbum(AlbumDto newAlbum) throws EntityNotFoundException {
     return albumRepository.saveAndFlush(albumDtoMapper.toEntity(newAlbum));
   }
 
   @Transactional
   public Albums updateAlbum(Integer id, Albums updatedAlbum) throws EntityNotFoundException {
-    Albums album = getAlbumById(id);
-    // albumDtoMapper.update(album, updatedAlbum);
-    // albumDtoMapper.set
-    return albumRepository.save(albumDtoMapper.update(album, updatedAlbum));
+    return albumRepository.save(albumDtoMapper.update(getAlbumById(id), updatedAlbum));
   }
 }

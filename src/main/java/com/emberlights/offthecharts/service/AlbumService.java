@@ -37,8 +37,7 @@ public class AlbumService {
   }
 
   public List<Albums> getRecentAlbums() {
-    LocalDate twoWeeksAgo = LocalDate.now().minusWeeks(2);
-    return albumRepository.findByCreationDateAfter(twoWeeksAgo);
+    return albumRepository.findByCreationDateAfter(LocalDate.now().minusWeeks(2));
   }
 
   public Albums createAlbum(AlbumDto newAlbum) throws EntityNotFoundException {
@@ -47,9 +46,6 @@ public class AlbumService {
 
   @Transactional
   public Albums updateAlbum(Integer id, Albums updatedAlbum) throws EntityNotFoundException {
-    Albums album = getAlbumById(id);
-    // albumDtoMapper.update(album, updatedAlbum);
-    // albumDtoMapper.set
-    return albumRepository.save(albumDtoMapper.update(album, updatedAlbum));
+    return albumRepository.save(albumDtoMapper.update(getAlbumById(id), updatedAlbum));
   }
 }

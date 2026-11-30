@@ -4,7 +4,7 @@ CREATE TABLE IF NOT EXISTS Albums (
     albumID     INT     PRIMARY KEY     AUTO_INCREMENT  NOT NULL,
     albumName   VARCHAR(100)                            NOT NULL,
     artistName  VARCHAR(60)                             NOT NULL,
-    creationDate    DATETIME                                NOT NULL    DEFAULT CURRENT_TIMESTAMP
+    creationDate    DATE                                NOT NULL    DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE IF NOT EXISTS Genres (
@@ -64,19 +64,28 @@ INSERT INTO Genres (genreName) VALUES
     ( 'Metal' ),
     ( 'Folk' );
 
-INSERT INTO Albums (albumName, artistName) VALUES
-    ( "Seperate Ways",      "Journey" ),
-    ( "Bones in the Ocean", "The Longest Johns"),
-    ( "Master of Puppets",  "Metallica"),
-    ( "True Colors",        "Cyndi Lauper"),
-    ( "Frontiers",          "Journey"),
-    ( "Ride the Lightning", "Metallica"),
-    ( "She's So Unusual",  "Cyndi Lauper"),   
-    ( "Smoke & Oakum",      "The Longest Johns"),  
-    ( "Rumours",            "Fleetwood Mac"),            
-    ( "Thriller",           "Michael Jackson"),         
-    ( "Paranoid",           "Black Sabbath"),           
-    ( "Unpeeled",           "Cage the Elephant");       
+INSERT INTO Albums (albumName, artistName, creationDate) VALUES
+    ( "Thanatos",                                  "Atlas Sound",          "2026-11-20"),
+    ( "Graceless",                                 "Suicide Silence",      "2026-11-20"),
+    ( "Otis",                                      "Conway the Machine",   "2026-11-20"),
+    ( "Foreign Tongues, Loose Lips",               "The Rolling Stones",   "2026-11-20"),
+    ( "Volume V",                                  "Down",                 "2026-11-20"),
+    ( "Grand Theft Auto VI: The Album",            "Various Artists",      "2026-11-20"),
+    ( "Björk Orchestral with the Hamrahlíð Choir", "Björk",                "2026-11-27"),
+    ( "SUIATSU",                                   "Stray Kids",           "2026-11-27"),
+    ( "Lost Horizon",                              "Molly Hatchet",        "2026-11-27"),
+    ( "Die To This",                               "Leviathan",            "2026-11-27"),
+    ( "Bones in the Ocean",                        "The Longest Johns",    "2013-01-01"),
+    ( "Master of Puppets",                         "Metallica",            "1986-03-03"),
+    ( "True Colors",                               "Cyndi Lauper",         "1986-10-14"),
+    ( "Frontiers",                                 "Journey",              "1983-02-22"),
+    ( "Ride the Lightning",                        "Metallica",            "1984-07-27"),
+    ( "She's So Unusual",                          "Cyndi Lauper",         "1983-10-14"),
+    ( "Smoke & Oakum",                             "The Longest Johns",    "2022-01-28"),
+    ( "Rumours",                                   "Fleetwood Mac",        "1977-02-04"),
+    ( "Thriller",                                  "Michael Jackson",      "1982-11-30"),
+    ( "Paranoid",                                  "Black Sabbath",        "1970-09-18"),
+    ( "Unpeeled",                                  "Cage the Elephant",    "2017-10-27");     
 
 INSERT INTO Songs (songName, genreID, songDuration, albumID) VALUES 
     ('Separate Ways (Worlds Apart)',    1, '00:05:27', 1),

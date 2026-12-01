@@ -12,7 +12,7 @@ import org.mapstruct.Mapping;
     componentModel = "spring",
     uses = {SongService.class})
 public interface SongDtoMapper {
-  @Mapping(target = "playlist", ignore=true)
+  @Mapping(target = "playlist", ignore = true)
   Songs toEntity(SongDto songDto) throws EntityNotFoundException;
 
   SongDto toDto(Songs song) throws EntityNotFoundException;

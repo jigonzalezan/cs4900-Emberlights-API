@@ -1,5 +1,7 @@
 package com.emberlights.offthecharts.model;
 
+import org.hibernate.annotations.Generated;
+import org.hibernate.generator.EventType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -26,6 +28,7 @@ public class Playlists {
   @Column(name = "playlistName", length = 50, nullable = false)
   String playlistName;
 
+  @Generated(event = EventType.INSERT)
   @Column(name = "creationTime", insertable = false, updatable = false)
   LocalDateTime creationTime;
 

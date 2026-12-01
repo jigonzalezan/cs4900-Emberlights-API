@@ -32,8 +32,8 @@ public class PlaylistsService {
     return playlistsRepository.findByPlaylistNameContaining(playlistName);
   }
 
-  public Playlists createPlaylists(PlaylistsDto playlistsDto) throws EntityNotFoundException {
-    return playlistsRepository.saveAndFlush(playlistsDtoMapper.toEntity(playlistsDto));
+  public Playlists createPlaylists(PlaylistsRequestDto playlistsDto) throws EntityNotFoundException {
+    return playlistsRepository.saveAndFlush(playlistsRequestDtoMapper.toEntity(playlistsDto));
   }
 
   public PlaylistsDto putPlaylists(Integer id, PlaylistsRequestDto playlistsRequestDto) {

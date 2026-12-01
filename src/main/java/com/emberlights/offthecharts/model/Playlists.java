@@ -14,6 +14,7 @@ import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 import java.util.List;
 import lombok.Data;
+import org.hibernate.annotations.CreationTimestamp;
 
 @Data
 @Entity
@@ -39,6 +40,12 @@ public class Playlists {
   @JoinColumn(name = "genreID", nullable = false, referencedColumnName = "genreID")
   Genres genres;
 
+  @JsonIgnoreProperties("playlist")
   @ManyToMany(mappedBy = "playlist")
   List<Songs> songs;
+
+  public void addSong(Songs song) {
+    this.songs.add(song);
+    song.getPlaylist().add(this);
+  }
 }

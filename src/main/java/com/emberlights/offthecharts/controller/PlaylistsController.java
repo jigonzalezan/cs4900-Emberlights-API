@@ -3,7 +3,6 @@ package com.emberlights.offthecharts.controller;
 import com.emberlights.offthecharts.dto.PlaylistsDto;
 import com.emberlights.offthecharts.dto.PlaylistsRequestDto;
 import com.emberlights.offthecharts.mapper.PlaylistsDtoMapper;
-import com.emberlights.offthecharts.model.Playlists;
 import com.emberlights.offthecharts.service.PlaylistsService;
 import jakarta.persistence.EntityNotFoundException;
 import java.util.List;
@@ -50,7 +49,7 @@ public class PlaylistsController {
 
   @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
   ResponseEntity<Object> createPlaylist(@RequestBody PlaylistsRequestDto playlistsDto) {
-    Playlists playlists;
+    PlaylistsDto playlists;
     try {
       playlists = playlistService.createPlaylists(playlistsDto);
     } catch (EntityNotFoundException e) {
@@ -69,5 +68,12 @@ public class PlaylistsController {
       return new ResponseEntity<>(e.getLocalizedMessage(), HttpStatus.BAD_REQUEST);
     }
     return new ResponseEntity<>(playlists, HttpStatus.OK);
+  }
+
+  @PutMapping("/{playlistId}/songs/{songId}/rerandomize")
+  public ResponseEntity<PlaylistsDto> rerandomizeSong(
+      @PathVariable Integer playlistId, @PathVariable Integer songId) {
+    return new ResponseEntity<>(
+        playlistService.rerandomizeSongInPlaylist(playlistId, songId), HttpStatus.OK);
   }
 }

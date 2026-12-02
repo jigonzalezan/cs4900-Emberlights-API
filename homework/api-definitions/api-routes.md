@@ -15,7 +15,7 @@
 - Get Genre by ID 
 - Search Genre by Name
 
-#### Playlists
+#### Playlists Entity
 - Get All Playlists
 - Get Playlist By ID
 - Search for Playlists

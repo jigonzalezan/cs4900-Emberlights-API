@@ -1,6 +1,7 @@
 # Off The Charts - API Routes
-## GET Methods
-### Songs Entity
+## Implemented
+### GET Methods
+#### Songs Entity
 - All Songs
 - Song by songID
 - Search for a Song by id, name, genreID, or songDuration
@@ -9,39 +10,46 @@
 - Random Song by Genre
 - Multiple Random Songs by Genre
 
-### Genres Entity
+#### Genres Entity
 - Get all Genres 
 - Get Genre by ID 
 - Search Genre by Name
 
-- ### Playlists
+#### Playlists
 - Get All Playlists
 - Get Playlist By ID
 - Search for Playlists
 
-## POST Methods
-### Playlists Entity
+### POST Methods
+#### Playlists Entity
 - Create Playlist
 
-### Songs Entity
+#### Songs Entity
 - Create Song
 
-### Genres Entity
+#### Genres Entity
 - Create Genre
 
-## PUT Methods
-### Playlists Entity
+### PUT Methods
+#### Playlists Entity
 - Update a Playlist
 - Rerandomize a Playlist Song
 
-### Songs Entity
+#### Songs Entity
 - Put Song
 
-### Genres Entity
+#### Genres Entity
 - Update Genre
 
-## DELETE Methods
-### Genres Entity
+### DELETE Methods
+#### Genres Entity
 - Delete Genre by ID 
 
+## Planned
+### Playlist Songs
+#### Delete Methods
+- Delete song in playlist
 
+#### Post Methods
+- Create song in playlist
+(These can be used to ensure songcount for playlist matches the number of containing songs)

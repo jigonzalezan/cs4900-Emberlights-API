@@ -34,7 +34,7 @@ public class SongController {
   }
 
   @GetMapping(path = "{id}")
-  ResponseEntity<SongDto> getSongById(@PathVariable Integer id) {
+  ResponseEntity<SongDto> getSongById(@PathVariable("id") Integer id) {
     return new ResponseEntity<>(songDtoMapper.toDto(songService.getSongById(id)), HttpStatus.OK);
   }
 
@@ -53,7 +53,7 @@ public class SongController {
 
   @GetMapping(path = "random/{num}")
   ResponseEntity<List<SongDto>> multiRandomSongByGenre(
-      @RequestParam(required = true) String genreName, @PathVariable int num) {
+      @RequestParam(required = true) String genreName, @PathVariable("num") int num) {
     return new ResponseEntity<>(
         songDtoMapper.toDtoList(songService.getMultiRandomSongsByGenre(genreName, num)),
         HttpStatus.OK);
@@ -72,7 +72,7 @@ public class SongController {
 
   @PutMapping(path = "{id}")
   ResponseEntity<Object> updateSong(
-      @PathVariable Integer id, @RequestBody SongRequestDto songRequestDto) {
+      @PathVariable("id") Integer id, @RequestBody SongRequestDto songRequestDto) {
     SongDto song;
     try {
       song = songService.putSong(id, songRequestDto);
@@ -83,7 +83,8 @@ public class SongController {
   }
 
   @GetMapping("/playlist/{playlistId}")
-  public ResponseEntity<List<SongDto>> getSongsByPlaylist(@PathVariable Integer playlistId) {
+  public ResponseEntity<List<SongDto>> getSongsByPlaylist(
+      @PathVariable("playlistId") Integer playlistId) {
     return new ResponseEntity<>(songService.getSongsByPlaylistId(playlistId), HttpStatus.OK);
   }
 }

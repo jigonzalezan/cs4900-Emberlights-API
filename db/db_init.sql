@@ -82,7 +82,13 @@ INSERT INTO Albums (albumName, artistName, creationDate) VALUES
     ( 'Purple Rain',                               'Prince',               '1984-06-25'),
     ( 'The Dark Side of the Moon',                 'Pink Floyd',           '1973-03-01'),
     ( 'Blood on the Tracks',                       'Bob Dylan',            '1975-01-20'),
-    ( 'Is This It',                                'The Strokes',          '2001-07-30');
+    ( 'Is This It',                                'The Strokes',          '2001-07-30'),
+    ( 'Man''s Best Friend',                        'Sabrina Carpenter',    '2025-08-29'),  -- 19
+    ( 'Mayhem',                                    'Lady Gaga',            '2025-03-07'),  -- 20
+    ( 'The Life of a Showgirl',                    'Taylor Swift',         '2025-10-03'),  -- 21
+    ( 'Getting Killed',                            'Geese',                '2025-09-26'),  -- 22
+    ( 'moisturizer',                               'Wet Leg',              '2025-07-11'),  -- 23
+    ( 'Bleeds',                                    'Wednesday',            '2025-09-19');  -- 24
 
 INSERT INTO Songs (songName, genreID, songDuration, albumID) VALUES
     ('Separate Ways (Worlds Apart)',    1, '00:05:27', 1),
@@ -175,7 +181,54 @@ INSERT INTO Songs (songName, genreID, songDuration, albumID) VALUES
     ('Someday',                         5, '00:03:07', 18),
     ('Hard to Explain',                 5, '00:03:47', 18),
     ('The Modern Age',                  5, '00:03:32', 18),
-    ('Is This It',                      5, '00:02:36', 18);
+    ('Is This It',                      5, '00:02:36', 18),
+
+        -- Album 19: Man's Best Friend (Pop)
+    ('Manchild',                        2, '00:03:33', 19),
+    ('Tears',                           2, '00:02:40', 19),
+    ('My Man on Willpower',             2, '00:03:17', 19),
+    ('Sugar Talking',                   2, '00:03:03', 19),
+    ('We Almost Broke Up Again Last Night', 2, '00:03:23', 19),
+    ('Nobody''s Son',                   2, '00:03:02', 19),
+
+    -- Album 20: Mayhem (Pop)
+    ('Disease',                         2, '00:03:49', 20),
+    ('Abracadabra',                     2, '00:03:44', 20),
+    ('Garden of Eden',                  2, '00:03:25', 20),
+    ('Perfect Celebrity',               2, '00:03:20', 20),
+    ('Vanish Into You',                 2, '00:03:57', 20),
+    ('Die With a Smile',                2, '00:04:11', 20),
+
+    -- Album 21: The Life of a Showgirl (Pop)
+    ('The Fate of Ophelia',             2, '00:03:46', 21),
+    ('Elizabeth Taylor',                2, '00:03:28', 21),
+    ('Opalite',                         2, '00:03:55', 21),
+    ('Father Figure',                   2, '00:03:22', 21),
+    ('Eldest Daughter',                 2, '00:03:46', 21),
+    ('The Life of a Showgirl',          2, '00:04:01', 21),
+
+    -- Album 22: Getting Killed (Indie Rock)
+    ('Trinidad',                        5, '00:03:44', 22),
+    ('Cobra',                           5, '00:03:05', 22),
+    ('Husbands',                        5, '00:04:08', 22),
+    ('Getting Killed',                  5, '00:04:44', 22),
+    ('Islands of Men',                  5, '00:03:40', 22),
+    ('Taxes',                           5, '00:03:20', 22),
+
+    -- Album 23: moisturizer (Indie Rock)
+    ('CPR',                             5, '00:03:04', 23),
+    ('liquidize',                       5, '00:03:15', 23),
+    ('catch these fists',               5, '00:03:03', 23),
+    ('davina mccall',                   5, '00:03:20', 23),
+    ('mangetout',                       5, '00:03:30', 23),
+
+    -- Album 24: Bleeds (Indie Rock)
+    ('Reality TV Argument Bleeds',      5, '00:03:02', 24),
+    ('Townies',                         5, '00:03:15', 24),
+    ('Wound Up Here (By Holdin On)',    5, '00:03:28', 24),
+    ('Elderberry Wine',                 5, '00:03:35', 24),
+    ('Bitter Everyday',                 5, '00:04:00', 24),
+    ('Gary''s II',                      5, '00:02:35', 24);
 
 -- INSERT INTO Playlists (playlistName, genreID, numberSongs) VALUES 
 --     ('Ultimate Rock Mix',       1, 9),

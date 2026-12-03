@@ -34,7 +34,7 @@ public class SongController {
   }
 
   @GetMapping(path = "{id}")
-  ResponseEntity<SongDto> getSongById(@PathVariable Integer id) {
+  ResponseEntity<SongDto> getSongById(@PathVariable("id") Integer id) {
     return new ResponseEntity<>(songDtoMapper.toDto(songService.getSongById(id)), HttpStatus.OK);
   }
 
@@ -83,7 +83,8 @@ public class SongController {
   }
 
   @GetMapping("/playlist/{playlistId}")
-  public ResponseEntity<List<SongDto>> getSongsByPlaylist(@PathVariable Integer playlistId) {
+  public ResponseEntity<List<SongDto>> getSongsByPlaylist(
+      @PathVariable("playlistId") Integer playlistId) {
     return new ResponseEntity<>(songService.getSongsByPlaylistId(playlistId), HttpStatus.OK);
   }
 }

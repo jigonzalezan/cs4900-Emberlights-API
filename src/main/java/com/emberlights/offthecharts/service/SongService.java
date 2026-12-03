@@ -91,7 +91,7 @@ public class SongService {
   public SongDto putSong(Integer id, SongRequestDto songRequestDto) {
     Songs song = songRepository
         .findById(id)
-        .orElseThrow(() -> new EntityNotFoundException("Work Order (" + ") not found"));
+        .orElseThrow(() -> new EntityNotFoundException("Song (" + ") not found"));
     Songs updatedSong =
         songRepository.saveAndFlush(songRequestDtoMapper.updateEntity(songRequestDto, song));
 

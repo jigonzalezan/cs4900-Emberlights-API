@@ -15,7 +15,10 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
+
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 @RequiredArgsConstructor
 @Service
@@ -55,8 +58,11 @@ public class PlaylistsService {
     playlists.setGenres(genre);
     playlists.setSongs(new ArrayList<>());
 
-    if (randomSongs.size() != playlistsDto.getNumberSongs())
-      throw new IllegalStateException("Cannot populate playlist");
+    if (randomSongs.size() != playlistsDto.getNumberSongs()) {
+      throw new ResponseStatusException(
+        HttpStatus.BAD_REQUEST,
+        "Only " + randomSongs.size() + " songs available in " + genre.getGenreName());
+    }
 
     for (Songs song : randomSongs) {
       playlists.addSong(song);

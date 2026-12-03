@@ -72,7 +72,7 @@ public class PlaylistsController {
 
   @PutMapping("/{playlistId}/songs/{songId}/rerandomize")
   public ResponseEntity<PlaylistsDto> rerandomizeSong(
-      @PathVariable Integer playlistId, @PathVariable Integer songId) {
+      @PathVariable("playlistId") Integer playlistId, @PathVariable("songId") Integer songId) {
     return new ResponseEntity<>(
         playlistService.rerandomizeSongInPlaylist(playlistId, songId), HttpStatus.OK);
   }

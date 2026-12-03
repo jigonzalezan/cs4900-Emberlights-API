@@ -53,7 +53,7 @@ public class SongController {
 
   @GetMapping(path = "random/{num}")
   ResponseEntity<List<SongDto>> multiRandomSongByGenre(
-      @RequestParam(required = true) String genreName, @PathVariable int num) {
+      @RequestParam(required = true) String genreName, @PathVariable("num") int num) {
     return new ResponseEntity<>(
         songDtoMapper.toDtoList(songService.getMultiRandomSongsByGenre(genreName, num)),
         HttpStatus.OK);
@@ -72,7 +72,7 @@ public class SongController {
 
   @PutMapping(path = "{id}")
   ResponseEntity<Object> updateSong(
-      @PathVariable Integer id, @RequestBody SongRequestDto songRequestDto) {
+      @PathVariable("id") Integer id, @RequestBody SongRequestDto songRequestDto) {
     SongDto song;
     try {
       song = songService.putSong(id, songRequestDto);
